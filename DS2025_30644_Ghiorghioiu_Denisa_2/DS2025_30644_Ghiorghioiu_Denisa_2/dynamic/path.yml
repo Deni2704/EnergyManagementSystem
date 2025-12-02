@@ -1,0 +1,134 @@
+http:
+  routers:
+    spring-router:
+      rule: "Host(`localhost`) && PathPrefix(`/people`)"
+      entryPoints:
+        - web
+      service: spring-service
+      middlewares:
+        - cors-auth
+        - auth-validator
+
+    device-router:
+      rule: "Host(`localhost`) && PathPrefix(`/device`)"
+      entryPoints:
+        - web
+      service: device-service
+      middlewares:
+        - cors-auth
+        - auth-validator
+
+    auth-router-public:
+      rule: "Host(`localhost`) && (Path(`/auth/login`) || Path(`/auth/register`) || Path(`/auth/validate-token`))"
+      entryPoints:
+        - web
+      service: auth-service
+      middlewares:
+        - cors-auth
+      priority: 10
+
+    auth-router-protected:
+      rule: "Host(`localhost`) && PathPrefix(`/auth`)"
+      entryPoints:
+        - web
+      service: auth-service
+      middlewares:
+        - cors-auth
+        - auth-validator
+      priority: 5
+
+    monitoring-router:
+      rule: "Host(`localhost`) && PathPrefix(`/api/monitoring`)"
+      entryPoints:
+        - web
+      service: monitoring-service
+      middlewares:
+        - cors-auth
+        - strip-monitoring-prefix
+      priority: 100
+
+    frontend-router:
+      rule: "Host(`localhost`)"
+      entryPoints:
+        - web
+      service: frontend-service
+      priority: 1
+
+  middlewares:
+    strip-spring-prefix:
+      stripPrefix:
+        prefixes:
+          - "/people"
+
+    strip-device-prefix:
+      stripPrefix:
+        prefixes:
+          - "/device"
+
+    strip-auth-prefix:
+      stripPrefix:
+        prefixes:
+          - "/auth"
+
+    strip-monitoring-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api"
+
+    cors-auth:
+      headers:
+        accessControlAllowOriginList:
+          - "http://localhost:3000"
+          - "http://localhost"
+        accessControlAllowMethods:
+          - "GET"
+          - "POST"
+          - "PUT"
+          - "DELETE"
+          - "OPTIONS"
+        accessControlAllowHeaders:
+          - "*"
+        accessControlAllowCredentials: true
+        addVaryHeader: true
+
+    auth-basic:
+      basicAuth:
+        users:
+          - "user:$apr1$H6uskkkW$IgXLP6ewTrSuBkTrqE8wj/" # user/test
+
+    auth-validator:
+      forwardAuth:
+        address: "http://auth-demo:8080/auth/validate-token"
+        authRequestHeaders:
+          - "Authorization"
+        authResponseHeaders:
+          - "X-User-ID"
+          - "X-User-Role"
+        addAuthCookiesToResponse:
+          - "*"
+
+  services:
+    spring-service:
+      loadBalancer:
+        servers:
+          - url: "http://spring-demo:8080"
+
+    device-service:
+      loadBalancer:
+        servers:
+          - url: "http://device-demo:8080"
+
+    auth-service:
+      loadBalancer:
+        servers:
+          - url: "http://auth-demo:8080"
+    
+    monitoring-service:
+      loadBalancer:
+        servers:
+          - url: "http://monitoring-demo:8080"
+    
+    frontend-service:
+      loadBalancer:
+        servers:
+          - url: "http://frontend-app:80"

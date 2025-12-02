@@ -1,0 +1,173 @@
+/* User Dashboard Styles */
+
+.user-dashboard {
+    background: #ecf0f1;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.user-dashboard .dashboard-header {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.user-dashboard .dashboard-header h1 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.user-dashboard .dashboard-header .lead {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.user-dashboard .section-title {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.user-dashboard .device-card {
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    height: 100%;
+    background: white;
+}
+
+.user-dashboard .device-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-color: #2980b9;
+}
+
+.user-dashboard .device-card .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.user-dashboard .device-card .card-title {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+}
+
+.user-dashboard .device-card p {
+    color: #495057;
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.user-dashboard .device-card p strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.user-dashboard .device-card .text-muted {
+    color: #6c757d !important;
+    font-size: 0.9rem;
+}
+
+.user-dashboard .device-card .device-info {
+    flex: 1;
+    margin-bottom: 1.5rem;
+}
+
+.user-dashboard .device-card .device-actions {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.user-dashboard .btn-view-history {
+    background: #2980b9;
+    border: none;
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.user-dashboard .btn-view-history:hover {
+    background: #3498db;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(41, 128, 185, 0.4);
+}
+
+.user-dashboard .chart-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.user-dashboard .form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.user-dashboard .form-control,
+.user-dashboard .form-control:focus {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.user-dashboard .form-control:focus {
+    border-color: #2980b9;
+    box-shadow: 0 0 0 0.2rem rgba(41, 128, 185, 0.25);
+}
+
+.user-dashboard .no-devices {
+    background: white;
+    border-radius: 15px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.user-dashboard .no-devices .text-info {
+    color: #2980b9 !important;
+    font-size: 1.1rem;
+}
+
+/* Loading state */
+.user-dashboard .loading-spinner {
+    text-align: center;
+    padding: 3rem;
+}
+
+.user-dashboard .loading-spinner p {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-dashboard {
+        padding: 1rem 0;
+    }
+    
+    .user-dashboard .dashboard-header {
+        padding: 1.5rem;
+    }
+    
+    .user-dashboard .chart-section {
+        padding: 1.5rem;
+    }
+}

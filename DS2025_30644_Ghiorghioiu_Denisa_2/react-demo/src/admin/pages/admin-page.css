@@ -1,0 +1,223 @@
+/* Admin Dashboard Styles */
+
+.admin-dashboard {
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.admin-dashboard .dashboard-header {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard .dashboard-header h1 {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.admin-dashboard .dashboard-header .lead {
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+.admin-dashboard .controls-section {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard .btn-group .btn {
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.admin-dashboard .btn-group .btn-primary {
+    background: #3498db;
+    border: none;
+}
+
+.admin-dashboard .btn-group .btn-secondary {
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+.admin-dashboard .btn-group .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+}
+
+.admin-dashboard .btn-add {
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    margin-left: 1rem;
+}
+
+.admin-dashboard .btn-info {
+    background: #3498db;
+    border: none;
+}
+
+.admin-dashboard .btn-success {
+    background: #27ae60;
+    border: none;
+}
+
+.admin-dashboard .btn-add:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.admin-dashboard .content-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.admin-dashboard .table {
+    margin-top: 1rem;
+}
+
+.admin-dashboard .table thead th {
+    background: #34495e;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.admin-dashboard .table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard .table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+}
+
+.admin-dashboard .table tbody td {
+    vertical-align: middle;
+    padding: 1rem;
+}
+
+.admin-dashboard .btn-sm {
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.admin-dashboard .btn-warning {
+    background: #f39c12;
+    border: none;
+    color: white;
+}
+
+.admin-dashboard .btn-danger {
+    background: #e74c3c;
+    border: none;
+}
+
+.admin-dashboard .btn-sm:hover {
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Modal Styles */
+.admin-dashboard .modal-content {
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.admin-dashboard .modal-header {
+    background: #34495e;
+    color: white;
+    border-radius: 15px 15px 0 0;
+    border: none;
+}
+
+.admin-dashboard .modal-title {
+    font-weight: 700;
+}
+
+.admin-dashboard .modal-body {
+    padding: 2rem;
+}
+
+.admin-dashboard .form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.admin-dashboard .form-control,
+.admin-dashboard .form-control:focus {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.admin-dashboard .form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.admin-dashboard .modal-footer {
+    border: none;
+    padding: 1.5rem 2rem;
+}
+
+.admin-dashboard .modal-footer .btn {
+    border-radius: 25px;
+    padding: 0.75rem 2rem;
+    font-weight: 600;
+}
+
+/* Alert Styles */
+.admin-dashboard .alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.admin-dashboard .alert-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-dashboard {
+        padding: 1rem 0;
+    }
+    
+    .admin-dashboard .dashboard-header,
+    .admin-dashboard .controls-section,
+    .admin-dashboard .content-section {
+        padding: 1.5rem;
+    }
+    
+    .admin-dashboard .btn-add {
+        margin-left: 0;
+        margin-top: 1rem;
+        width: 100%;
+    }
+    
+    .admin-dashboard .table {
+        font-size: 0.9rem;
+    }
+}

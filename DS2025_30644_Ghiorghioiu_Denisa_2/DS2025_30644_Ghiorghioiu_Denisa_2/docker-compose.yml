@@ -1,0 +1,242 @@
+version: '3'
+
+services:
+
+  db:
+    image: mysql
+    container_name: db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_localhost27#
+      MYSQL_DATABASE: example-db
+    ports:
+      - "3307:3306"
+    volumes:
+      - my-db:/var/lib/mysql
+    networks:
+      - proxy-network
+
+  spring-demo:
+    image: userbackend
+    container_name: spring-demo
+    ports:
+      - "8081:8080"
+    environment:
+      - DB_IP=db
+      - DB_PORT=3306
+      - DB_DBNAME=example-db
+      - DB_USER=root
+      - DB_PASSWORD=root_localhost27#
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=admin
+      - RABBITMQ_PASS=admin123
+    networks:
+      - proxy-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.spring-demo.rule=PathPrefix(`/people`)"
+      - "traefik.http.services.spring-demo.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.spring-demo-cors.headers.accessControlAllowOriginList=http://localhost:3000"
+      - "traefik.http.middlewares.spring-demo-cors.headers.accessControlAllowMethods=GET,POST,PUT,DELETE,OPTIONS"
+      - "traefik.http.middlewares.spring-demo-cors.headers.accessControlAllowHeaders=*"
+      - "traefik.http.routers.spring-demo.middlewares=spring-demo-cors"
+
+  device-db:
+    image: mysql
+    container_name: device-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_localhost27#
+      MYSQL_DATABASE: device-db
+    ports:
+      - "3308:3306"
+    volumes:
+      - device-db-vol:/var/lib/mysql
+    networks:
+      - proxy-network
+
+  device-demo:
+    image: devicebackend
+    container_name: device-demo
+    ports:
+      - "8082:8080"
+    environment:
+      - DB_IP=device-db
+      - DB_PORT=3306
+      - DB_DBNAME=device-db
+      - DB_USER=root
+      - DB_PASSWORD=root_localhost27#
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=admin
+      - RABBITMQ_PASS=admin123
+    networks:
+      - proxy-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.device-demo.rule=PathPrefix(`/device`)"
+      - "traefik.http.services.device-demo.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.device-demo-cors.headers.accessControlAllowOriginList=http://localhost:3000"
+      - "traefik.http.middlewares.device-demo-cors.headers.accessControlAllowMethods=GET,POST,PUT,DELETE,OPTIONS"
+      - "traefik.http.middlewares.device-demo-cors.headers.accessControlAllowHeaders=*"
+      - "traefik.http.routers.device-demo.middlewares=device-demo-cors"
+
+  auth-db:
+    image: mysql
+    container_name: auth-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_localhost27#
+      MYSQL_DATABASE: auth-db
+    ports:
+      - "3309:3306"
+    volumes:
+      - auth-db-vol:/var/lib/mysql
+    networks:
+      - proxy-network
+
+  auth-demo:
+    image: authbackend
+    container_name: auth-demo
+    ports:
+      - "8083:8080"
+    environment:
+      - DB_IP=auth-db
+      - DB_PORT=3306
+      - DB_DBNAME=auth-db
+      - DB_USER=root
+      - DB_PASSWORD=root_localhost27#
+    networks:
+      - proxy-network
+    depends_on:
+      - auth-db
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.auth-demo.rule=PathPrefix(`/auth`)"
+      - "traefik.http.services.auth-demo.loadbalancer.server.port=8080"
+
+
+      - "traefik.http.middlewares.auth-demo-cors.headers.accessControlAllowOriginList=http://localhost:3000"
+      - "traefik.http.middlewares.auth-demo-cors.headers.accessControlAllowMethods=GET,POST,PUT,DELETE,OPTIONS"
+      - "traefik.http.middlewares.auth-demo-cors.headers.accessControlAllowHeaders=*"
+      - "traefik.http.middlewares.auth-demo-cors.headers.addVaryHeader=true"
+      - "traefik.http.routers.auth-demo.middlewares=auth-demo-cors"
+  frontend-app: # Noul serviciu
+    image: frontend-image
+    container_name: frontend-app
+    networks:
+      - proxy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.frontend-app.rule=Host(`localhost`)"
+      - "traefik.http.routers.frontend-app.entryPoints=web"
+      - "traefik.http.services.frontend-app.loadbalancer.server.port=80"
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"   # AMQP protocol
+      - "15672:15672" # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - proxy-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  monitoring-db:
+    image: mysql
+    container_name: monitoring-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_localhost27#
+      MYSQL_DATABASE: monitoring-db
+    ports:
+      - "3310:3306"
+    volumes:
+      - monitoring-db-vol:/var/lib/mysql
+    networks:
+      - proxy-network
+
+  monitoring-demo:
+    image: monitoringbackend
+    container_name: monitoring-demo
+    ports:
+      - "8084:8080"
+    environment:
+      - DB_IP=monitoring-db
+      - DB_PORT=3306
+      - DB_DBNAME=monitoring-db
+      - DB_USER=root
+      - DB_PASSWORD=root_localhost27#
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=admin
+      - RABBITMQ_PASS=admin123
+    networks:
+      - proxy-network
+    depends_on:
+      monitoring-db:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=false"
+
+  device-simulator:
+    build:
+      context: ./DeviceSimulator
+      dockerfile: Dockerfile
+    container_name: device-simulator
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=admin
+      - RABBITMQ_PASS=admin123
+    networks:
+      - proxy-network
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+    restart: always
+    ports:
+      - "80:80"    # HTTP
+      - "8080:8080" # Dashboard
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./traefik.yml:/etc/traefik/traefik.yml:ro"
+      - "./dynamic:/etc/traefik/dynamic:ro"
+      - "./logs:/var/log/traefik"
+    networks:
+      - proxy-network
+
+volumes:
+  my-db:
+  device-db-vol:
+  auth-db-vol:
+  rabbitmq-data:
+  monitoring-db-vol:
+
+networks:
+  proxy-network:
+    driver: bridge
